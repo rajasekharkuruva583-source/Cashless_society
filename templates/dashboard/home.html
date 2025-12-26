@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">Dashboard</h2>
+
+<div class="row mb-4">
+  <div class="col-md-6">
+    <div class="card text-white bg-primary mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Total Spend</h5>
+        <p class="card-text">₹{{ total_spend }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card text-white bg-success mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Transactions</h5>
+        <p class="card-text">{{ count }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow">
+  <div class="card-header bg-dark text-white">Spending by Merchant</div>
+  <div class="card-body">
+    <canvas id="merchantChart" width="400" height="180"></canvas>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const ctx = document.getElementById('merchantChart');
+  const data = {
+    labels: {{ labels|safe }},
+    datasets: [{
+      label: 'Spend by merchant',
+      data: {{ values|safe }},
+      borderColor: '#4e79a7',
+      backgroundColor: 'rgba(78,121,167,0.2)',
+    }]
+  };
+  new Chart(ctx, { type: 'bar', data });
+</script>
+{% endblock %}

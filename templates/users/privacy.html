@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow">
+  <div class="card-header bg-info text-white">Privacy Preferences</div>
+  <div class="card-body">
+    <form method="post">{% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-success">Save Preferences</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
