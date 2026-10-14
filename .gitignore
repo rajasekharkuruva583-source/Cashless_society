@@ -1,0 +1,26 @@
+# Virtual environment files in repository root
+/activate
+/activate.bat
+/activate.fish
+/Activate.ps1
+/deactivate.bat
+/django-admin.exe
+/manage.py
+/pip.exe
+/pip3.exe
+/pip3.13.exe
+/python.exe
+/pythonw.exe
+/sqlformat.exe
+
+# Local database
+/db.sqlite3
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Environment secrets
+.venv/
+.env
+.env.*
